@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIL Support Worker Ethics Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f3;
+    --ink: #1a1612;
+    --sage: #7a9e7e;
+    --sage-light: #a8c5ac;
+    --terracotta: #c4704a;
+    --terracotta-light: #e8b99a;
+    --gold: #c9a84c;
+    --muted: #8a7f74;
+    --section-bg: #fff;
+    --border: #ddd5c8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* PRINT */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    header { background: var(--ink) !important; }
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.2);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(122,158,126,0.15);
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+
+  header p {
+    color: rgba(245,240,232,0.7);
+    max-width: 560px;
+    font-size: 15px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .header-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .header-meta-item span:first-child {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .header-meta-item span:last-child {
+    color: var(--cream);
+    font-size: 14px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav ul li a:hover {
+    color: var(--terracotta);
+    border-bottom-color: var(--terracotta);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+  }
+
+  /* INTRO CARD */
+  .intro-card {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: -30px; right: 20px;
+    line-height: 1;
+  }
+
+  .intro-card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.85);
+    max-width: 680px;
+  }
+
+  .intro-card .core-question {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: rgba(201,168,76,0.12);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold);
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--section-bg);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+
+  .section-header {
+    padding: 28px 36px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .color-sage .section-icon { background: #e8f2e9; }
+  .color-terracotta .section-icon { background: #faeae2; }
+  .color-gold .section-icon { background: #faf2e0; }
+  .color-blue .section-icon { background: #e2eaf5; }
+  .color-purple .section-icon { background: #ede8f5; }
+  .color-teal .section-icon { background: #e2f2f0; }
+  .color-rose .section-icon { background: #f5e8ec; }
+  .color-slate .section-icon { background: #e8ecf0; }
+
+  .section-title-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .section-body {
+    padding: 28px 36px;
+  }
+
+  /* KEY POINTS */
+  .key-points {
+    margin-bottom: 28px;
+  }
+
+  .key-points h3 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .key-point {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .key-point-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  .color-sage .key-point-dot { background: var(--sage); }
+  .color-terracotta .key-point-dot { background: var(--terracotta); }
+  .color-gold .key-point-dot { background: var(--gold); }
+  .color-blue .key-point-dot { background: #5b7fa6; }
+  .color-purple .key-point-dot { background: #7b68b5; }
+  .color-teal .key-point-dot { background: #4a9e96; }
+  .color-rose .key-point-dot { background: #b56278; }
+  .color-slate .key-point-dot { background: #6a7d8e; }
+
+  .key-point p { font-size: 14.5px; color: #3a3530; }
+
+  /* TENSION BOX */
+  .tension-box {
+    background: #faf8f3;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .tension-box h3 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .tension-box p {
+    font-size: 14px;
+    color: #5a5048;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* WORKBOOK SECTIONS */
+  .workbook-section {
+    margin-top: 24px;
+    border-top: 1px dashed var(--border);
+    padding-top: 24px;
+  }
+
+  .workbook-section h3 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  /* REFLECTION QUESTIONS */
+  .reflection-question {
+    margin-bottom: 20px;
+  }
+
+  .reflection-question label {
+    display: block;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .reflection-question label span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--warm-white);
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    background: white;
+  }
+
+  textarea::placeholder { color: #c5bdb4; }
+
+  /* SCENARIO BOX */
+  .scenario {
+    background: linear-gradient(135deg, #f0ede6 0%, #ede8dc 100%);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--terracotta);
+  }
+
+  .scenario-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .scenario p {
+    font-size: 14px;
+    color: #3a3530;
+    font-style: italic;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--warm-white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .checklist-item:hover { border-color: var(--sage-light); background: #f5f8f5; }
+
+  .checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+
+  .checklist-item label {
+    font-size: 14px;
+    color: #3a3530;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .checklist-item.checked {
+    background: #f0f5f1;
+    border-color: var(--sage-light);
+  }
+
+  .checklist-item.checked label {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--sage);
+  }
+
+  /* SCALE SLIDER */
+  .scale-container {
+    margin-bottom: 20px;
+  }
+
+  .scale-container label {
+    display: block;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--sage);
+    height: 4px;
+  }
+
+  .scale-value {
+    text-align: center;
+    font-size: 13px;
+    color: var(--sage);
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  /* COMMITMENT BOX */
+  .commitment-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-top: 48px;
+  }
+
+  .commitment-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .commitment-box .subtitle {
+    color: rgba(245,240,232,0.6);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .commitment-box textarea {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.15);
+    color: var(--cream);
+    min-height: 100px;
+  }
+
+  .commitment-box textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .commitment-box textarea::placeholder { color: rgba(245,240,232,0.3); }
+
+  .commitment-box label {
+    display: block;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .commit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 580px) {
+    .commit-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; gap: 12px; }
+    .section-body { padding: 24px 20px; }
+    .section-header { padding: 20px; }
+    header { padding: 40px 20px; }
+    nav { padding: 0 16px; }
+    .intro-card { padding: 24px; }
+    .commitment-box { padding: 28px 20px; }
+  }
+
+  /* SAVE BUTTON */
+  .save-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.2s;
+  }
+
+  .save-btn:hover { background: #d4b55a; transform: translateY(-1px); }
+
+  .print-btn {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 24px;
+    margin-left: 12px;
+    transition: all 0.2s;
+  }
+
+  .print-btn:hover { border-color: rgba(255,255,255,0.6); }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    height: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 100px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* INVISIBLE LABEL SECTION */
+  .section-number {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .section-group-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-group-label::before, .section-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Professional Development Workbook</div>
+  <h1>Social Ethics of Support Work in Supported Independent Living</h1>
+  <p>A reflective workbook for disability support workers. Work through each section at your own pace — your answers are saved in your browser.</p>
+  <div class="header-meta">
+    <div class="header-meta-item">
+      <span>Format</span>
+      <span>Self-directed reflection</span>
+    </div>
+    <div class="header-meta-item">
+      <span>Sections</span>
+      <span>8 ethical domains</span>
+    </div>
+    <div class="header-meta-item">
+      <span>Est. time</span>
+      <span>45–90 minutes</span>
+    </div>
+  </div>
+</header>
+
+<nav class="no-print">
+  <ul>
+    <li><a href="#intro">Overview</a></li>
+    <li><a href="#autonomy">Autonomy</a></li>
+    <li><a href="#power">Power</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#boundaries">Boundaries</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#whistleblowing">Reporting</a></li>
+    <li><a href="#invisible">Daily Ethics</a></li>
+    <li><a href="#commitment">Commitment</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card" id="intro">
+    <p>Support workers in SIL homes occupy a unique and ethically complex role. You are employed to assist — yet you work inside someone else's home. You hold professional authority — yet your purpose is to empower others to hold authority over their own lives. Every interaction is an ethical moment, even when it doesn't feel like one.</p>
+    <div class="core-question">
+      The core question to return to always: "Would this resident be comfortable if they fully understood what I was doing, and why?"
+    </div>
+  </div>
+
+  <div class="section-group-label">Eight Ethical Domains</div>
+
+  <!-- 1. AUTONOMY -->
+  <div class="section-card color-sage" id="autonomy">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <div class="section-title-wrap">
+        <h2>Autonomy vs. Duty of Care</h2>
+        <div class="section-subtitle">Section 1 — The central tension in SIL support work</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tension-box">
+        <h3>The Core Tension</h3>
+        <p>Residents have the right to make their own choices — including ones that carry risk — yet workers have a professional duty to keep people safe. Where is the line?</p>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>Respect a resident's right to eat unhealthily, stay up late, or make unwise financial decisions</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Distinguish between <strong>supported</strong> decision-making (helping someone decide) and <strong>substituted</strong> decision-making (deciding for them)</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Avoid paternalism disguised as care — overriding choices "for their own good" without legal or clinical justification</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Apply the least restrictive option when safety genuinely requires intervention</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Reflection Prompts</h3>
+        <div class="scenario">
+          <div class="scenario-label">Scenario</div>
+          <p>A resident wants to walk to the corner shop alone. You know the route is busy. They have done it before, but not recently. What do you do?</p>
+        </div>
+        <div class="reflection-question">
+          <label>What is the difference between supported and substituted decision-making? Describe it in your own words. <span>(Write freely — there are no wrong answers)</span></label>
+          <textarea id="q1a" placeholder="Your reflection here..." oninput="saveField('q1a')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>Think of a time you (or a colleague) may have been paternalistic. What could have been done differently?</label>
+          <textarea id="q1b" placeholder="Your reflection here..." oninput="saveField('q1b')"></textarea>
+        </div>
+        <div class="scale-container">
+          <label>How confident do you feel navigating autonomy vs. duty of care situations?</label>
+          <div class="scale-labels"><span>Not at all confident</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="scale1" oninput="updateScale('scale1','scale1val'); saveField('scale1')">
+          <div class="scale-value" id="scale1val">5 / 10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. POWER -->
+  <div class="section-card color-terracotta" id="power">
+    <div class="section-header">
+      <div class="section-icon">🔑</div>
+      <div class="section-title-wrap">
+        <h2>Power Dynamics</h2>
+        <div class="section-subtitle">Section 2 — Recognising and managing inherent power imbalances</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>The worker-resident relationship is inherently unequal — workers hold significant power over daily life, schedules, resources, and social connection</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Power can be abused even unintentionally, through tone, silence, or passive influence</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Don't use silence, withdrawal of warmth, or passive influence to steer behaviour</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Recognise that residents may comply out of fear or habit — not genuine agreement</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Reflection Prompts</h3>
+        <div class="reflection-question">
+          <label>List three ways a support worker could misuse their power — both intentionally and unintentionally.</label>
+          <textarea id="q2a" placeholder="1. &#10;2. &#10;3. " oninput="saveField('q2a')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>How can you tell if a resident is complying out of fear or habit vs. genuine agreement? What would you look for?</label>
+          <textarea id="q2b" placeholder="Your reflection here..." oninput="saveField('q2b')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>What practices can you put in place to check your own use of power regularly?</label>
+          <textarea id="q2c" placeholder="Your reflection here..." oninput="saveField('q2c')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PRIVACY -->
+  <div class="section-card color-blue" id="privacy">
+    <div class="section-header">
+      <div class="section-icon">🏠</div>
+      <div class="section-title-wrap">
+        <h2>Privacy & Dignity</h2>
+        <div class="section-subtitle">Section 3 — You are a guest in someone's home</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tension-box">
+        <h3>Fundamental Principle</h3>
+        <p>People in SIL homes are living in their own homes. Workers are guests in that space — not the other way around.</p>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>Knock before entering rooms, respect personal belongings without exception</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Handle medical, financial, and personal information with strict confidentiality</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Do not discuss residents with colleagues in shared spaces or outside work</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Avoid infantilising language or tone — regardless of cognitive capacity</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Practice Checklist — Dignity in Daily Interactions</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Check each practice you consistently do. Return to unchecked items for reflection.</p>
+        <div class="checklist" id="checklist-privacy">
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I always knock and wait before entering a resident's bedroom or bathroom</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I use a normal adult tone and vocabulary with all residents, regardless of disability</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I do not discuss residents in common areas where others could overhear</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I do not share information about residents outside of work, including on social media</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I ask permission before touching a resident or their belongings</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>I treat handover notes and case files as strictly confidential</label></div>
+        </div>
+        <div class="reflection-question" style="margin-top:16px;">
+          <label>Which of the above is hardest for you or your team in practice? Why?</label>
+          <textarea id="q3a" placeholder="Your reflection here..." oninput="saveField('q3a')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BOUNDARIES -->
+  <div class="section-card color-gold" id="boundaries">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <div class="section-title-wrap">
+        <h2>Professional Boundaries</h2>
+        <div class="section-subtitle">Section 4 — Warmth without inappropriate dependency</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tension-box">
+        <h3>Important Nuance</h3>
+        <p>Boundaries protect both residents and workers — but they must be navigated thoughtfully, not used as an excuse for coldness or emotional distance.</p>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>Genuine warmth is appropriate and necessary — friendship dynamics that create dependency or favouritism are not</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Accepting gifts, lending money, or personal contact outside rostered hours creates ethical risk</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Workers with lived experience of disability or trauma must be especially self-aware about projection and over-identification</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Scenario Responses</h3>
+        <div class="scenario">
+          <div class="scenario-label">Scenario A</div>
+          <p>A resident you have worked with for two years gives you a birthday card and a $20 gift card. How do you respond?</p>
+        </div>
+        <div class="reflection-question">
+          <label>What would you do, and how would you explain your decision to the resident without causing hurt?</label>
+          <textarea id="q4a" placeholder="Your reflection here..." oninput="saveField('q4a')"></textarea>
+        </div>
+        <div class="scenario">
+          <div class="scenario-label">Scenario B</div>
+          <p>A resident asks for your personal mobile number so they can "text you if anything happens" when you're not on shift.</p>
+        </div>
+        <div class="reflection-question">
+          <label>How do you handle this? What does this request tell you about what the resident might need?</label>
+          <textarea id="q4b" placeholder="Your reflection here..." oninput="saveField('q4b')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CULTURE -->
+  <div class="section-card color-purple" id="culture">
+    <div class="section-header">
+      <div class="section-icon">🌏</div>
+      <div class="section-title-wrap">
+        <h2>Cultural & Identity Sensitivity</h2>
+        <div class="section-subtitle">Section 5 — Active respect, not mere tolerance</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>Cultural, religious, gender, and sexual identities must be <em>actively</em> respected — not just tolerated</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Support someone's religious or cultural practices even if you don't personally share them</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Use correct names and pronouns without exception or commentary</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Recognise that "normal" household routines (meal times, sleeping arrangements, clothing) are culturally constructed — not universal</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Reflection Prompts</h3>
+        <div class="reflection-question">
+          <label>Describe a situation (real or hypothetical) where a resident's cultural or religious practices conflicted with your own values or habits. How did/would you handle it?</label>
+          <textarea id="q5a" placeholder="Your reflection here..." oninput="saveField('q5a')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>What steps can you take to learn more about the cultural backgrounds of the residents you support?</label>
+          <textarea id="q5b" placeholder="Your reflection here..." oninput="saveField('q5b')"></textarea>
+        </div>
+        <div class="scale-container">
+          <label>How comfortable are you discussing gender identity and preferred pronouns with residents and colleagues?</label>
+          <div class="scale-labels"><span>Very uncomfortable</span><span>Very comfortable</span></div>
+          <input type="range" min="1" max="10" value="5" id="scale5" oninput="updateScale('scale5','scale5val'); saveField('scale5')">
+          <div class="scale-value" id="scale5val">5 / 10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. WHISTLEBLOWING -->
+  <div class="section-card color-rose" id="whistleblowing">
+    <div class="section-header">
+      <div class="section-icon">🔔</div>
+      <div class="section-title-wrap">
+        <h2>Whistleblowing & Collegial Ethics</h2>
+        <div class="section-subtitle">Section 6 — One of the hardest situations in support work</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tension-box">
+        <h3>The Core Principle</h3>
+        <p>Workplace loyalty does not override a resident's right to safety. Witnessing poor practice creates both an ethical and often legal obligation to act.</p>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Principles</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>There is a clear ethical (and often legal) obligation to report abuse, neglect, or rights violations</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Workers should know their organisation's incident reporting pathways and relevant legislation</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>In Australia: the NDIS Code of Conduct and mandatory reporting obligations apply</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Knowledge Check</h3>
+        <div class="reflection-question">
+          <label>What are your organisation's steps for reporting a concern about a colleague's behaviour toward a resident?</label>
+          <textarea id="q6a" placeholder="List the steps you know. If you're unsure, note that too — and what you'd do to find out." oninput="saveField('q6a')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>Why might a worker stay silent when they see poor practice? List as many reasons as you can, without judgment.</label>
+          <textarea id="q6b" placeholder="e.g. Fear of conflict, loyalty to colleagues, unsure if it qualifies..." oninput="saveField('q6b')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>For each reason above — how might you overcome that barrier if you were in that situation?</label>
+          <textarea id="q6c" placeholder="Your reflection here..." oninput="saveField('q6c')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. INVISIBLE ETHICS -->
+  <div class="section-card color-teal" id="invisible">
+    <div class="section-header">
+      <div class="section-icon">🔍</div>
+      <div class="section-title-wrap">
+        <h2>The "Invisible" Ethical Moments</h2>
+        <div class="section-subtitle">Section 7 — The everyday decisions that rarely get discussed</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tension-box">
+        <h3>Why This Matters</h3>
+        <p>Much of SIL ethics lives in small, daily interactions that feel routine — but shape the quality of a resident's life and dignity more than any policy document.</p>
+      </div>
+
+      <div class="key-points">
+        <h3>Moments to Watch For</h3>
+        <div class="key-point"><div class="key-point-dot"></div><p>How you respond when a resident is rude, difficult, or distressed</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Whether you encourage social connection or create dependence on yourself</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>How you handle your own frustration, boredom, or burnout — and whether it shows</p></div>
+        <div class="key-point"><div class="key-point-dot"></div><p>Whether you advocate for residents in team meetings or stay silent</p></div>
+      </div>
+
+      <div class="workbook-section">
+        <h3>Deeper Reflection</h3>
+        <div class="reflection-question">
+          <label>Think of a "small" interaction this week — a handover, mealtime, or brief conversation. Apply the core question to it: would the resident be comfortable knowing exactly what you did and why?</label>
+          <textarea id="q7a" placeholder="Describe the interaction and your reflection..." oninput="saveField('q7a')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>What do you do to manage your own emotional state on difficult shifts? What helps you stay ethically grounded when you're tired or frustrated?</label>
+          <textarea id="q7b" placeholder="Your reflection here..." oninput="saveField('q7b')"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>Describe one way you actively encourage resident independence and social connection (rather than reliance on you).</label>
+          <textarea id="q7c" placeholder="Your reflection here..." oninput="saveField('q7c')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SELF ASSESSMENT -->
+  <div class="section-card color-slate" id="selfassess">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div class="section-title-wrap">
+        <h2>Overall Self-Assessment</h2>
+        <div class="section-subtitle">Section 8 — Where are you now? Where do you want to grow?</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="workbook-section" style="border-top:none; padding-top:0;">
+        <h3>Rate Your Current Confidence — Ethical Domains</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:20px;">Be honest — this is for your own growth, not assessment.</p>
+
+        <div class="scale-container">
+          <label>Navigating autonomy vs. duty of care</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa1" oninput="updateScale('sa1','sa1val'); saveField('sa1')">
+          <div class="scale-value" id="sa1val">5 / 10</div>
+        </div>
+        <div class="scale-container">
+          <label>Recognising and managing power dynamics</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa2" oninput="updateScale('sa2','sa2val'); saveField('sa2')">
+          <div class="scale-value" id="sa2val">5 / 10</div>
+        </div>
+        <div class="scale-container">
+          <label>Maintaining privacy and dignity in daily tasks</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa3" oninput="updateScale('sa3','sa3val'); saveField('sa3')">
+          <div class="scale-value" id="sa3val">5 / 10</div>
+        </div>
+        <div class="scale-container">
+          <label>Holding professional boundaries with warmth</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa4" oninput="updateScale('sa4','sa4val'); saveField('sa4')">
+          <div class="scale-value" id="sa4val">5 / 10</div>
+        </div>
+        <div class="scale-container">
+          <label>Cultural and identity sensitivity in practice</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa5" oninput="updateScale('sa5','sa5val'); saveField('sa5')">
+          <div class="scale-value" id="sa5val">5 / 10</div>
+        </div>
+        <div class="scale-container">
+          <label>Reporting concerns and whistleblowing</label>
+          <div class="scale-labels"><span>Needs growth</span><span>Very confident</span></div>
+          <input type="range" min="1" max="10" value="5" id="sa6" oninput="updateScale('sa6','sa6val'); saveField('sa6')">
+          <div class="scale-value" id="sa6val">5 / 10</div>
+        </div>
+
+        <div class="reflection-question" style="margin-top:24px;">
+          <label>Based on your ratings above — which ONE area will you focus on improving in the next month? Why?</label>
+          <textarea id="q8a" placeholder="Your reflection here..." oninput="saveField('q8a')"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMITMENT -->
+  <div class="commitment-box" id="commitment">
+    <h2>My Ethical Commitment</h2>
+    <p class="subtitle">Complete this section to close the workbook. Return to it regularly.</p>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <p class="progress-label" id="progressLabel">Workbook completion: calculating...</p>
+
+    <div style="margin-top: 28px;">
+      <div class="commit-grid">
+        <div class="reflection-question">
+          <label>The ethical principle I most want to strengthen is...</label>
+          <textarea id="commit1" placeholder="Be specific..." oninput="saveField('commit1'); updateProgress()"></textarea>
+        </div>
+        <div class="reflection-question">
+          <label>One concrete action I will take this week is...</label>
+          <textarea id="commit2" placeholder="Make it actionable..." oninput="saveField('commit2'); updateProgress()"></textarea>
+        </div>
+      </div>
+
+      <div class="reflection-question">
+        <label>What kind of support worker do I want to be known as by the residents I support?</label>
+        <textarea id="commit3" style="min-height: 80px;" placeholder="Write your professional ethical identity here..." oninput="saveField('commit3'); updateProgress()"></textarea>
+      </div>
+
+      <div class="reflection-question">
+        <label>My personal version of the core question (rewrite it in your own words):</label>
+        <textarea id="commit4" style="min-height: 60px;" placeholder='Rephrase: "Would this resident be comfortable if they fully understood what I was doing, and why?"' oninput="saveField('commit4'); updateProgress()"></textarea>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="exportWorkbook()">⬇ Export My Responses</button>
+    <button class="print-btn no-print" onclick="window.print()">🖨 Print Workbook</button>
+  </div>
+
+</main>
+
+<script>
+  // Save/load fields from localStorage
+  function saveField(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    localStorage.setItem('sil_workbook_' + id, el.value);
+    updateProgress();
+  }
+
+  function loadAllFields() {
+    const fields = ['q1a','q1b','scale1','q2a','q2b','q2c','q3a','q4a','q4b','q5a','q5b','scale5','q6a','q6b','q6c','q7a','q7b','q7c','q8a','sa1','sa2','sa3','sa4','sa5','sa6','commit1','commit2','commit3','commit4'];
+    fields.forEach(id => {
+      const saved = localStorage.getItem('sil_workbook_' + id);
+      const el = document.getElementById(id);
+      if (saved && el) {
+        el.value = saved;
+        if (el.type === 'range') updateScale(id, id + 'val');
+      }
+    });
+  }
+
+  function updateScale(sliderId, displayId) {
+    const el = document.getElementById(sliderId);
+    const disp = document.getElementById(displayId);
+    if (el && disp) disp.textContent = el.value + ' / 10';
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+  }
+
+  function updateProgress() {
+    const textFields = ['q1a','q1b','q2a','q2b','q2c','q3a','q4a','q4b','q5a','q5b','q6a','q6b','q6c','q7a','q7b','q7c','q8a','commit1','commit2','commit3','commit4'];
+    let filled = 0;
+    textFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.value.trim().length > 10) filled++;
+    });
+    const pct = Math.round((filled / textFields.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = `Workbook completion: ${pct}% (${filled} of ${textFields.length} reflections written)`;
+  }
+
+  function exportWorkbook() {
+    const sections = [
+      { title: 'Section 1: Autonomy vs. Duty of Care', fields: ['q1a','q1b','scale1'] },
+      { title: 'Section 2: Power Dynamics', fields: ['q2a','q2b','q2c'] },
+      { title: 'Section 3: Privacy & Dignity', fields: ['q3a'] },
+      { title: 'Section 4: Professional Boundaries', fields: ['q4a','q4b'] },
+      { title: 'Section 5: Cultural & Identity Sensitivity', fields: ['q5a','q5b','scale5'] },
+      { title: 'Section 6: Whistleblowing', fields: ['q6a','q6b','q6c'] },
+      { title: 'Section 7: Invisible Ethical Moments', fields: ['q7a','q7b','q7c'] },
+      { title: 'Section 8: Self-Assessment', fields: ['sa1','sa2','sa3','sa4','sa5','sa6','q8a'] },
+      { title: 'My Ethical Commitment', fields: ['commit1','commit2','commit3','commit4'] },
+    ];
+
+    const labels = {
+      q1a: 'Supported vs substituted decision-making:',
+      q1b: 'Reflection on paternalism:',
+      scale1: 'Confidence in autonomy situations:',
+      q2a: 'Ways workers can misuse power:',
+      q2b: 'How to recognise genuine vs fear-based compliance:',
+      q2c: 'Practices to check my own use of power:',
+      q3a: 'Hardest privacy/dignity practice:',
+      q4a: 'Response to gift scenario:',
+      q4b: 'Response to personal number scenario:',
+      q5a: 'Cultural conflict scenario:',
+      q5b: 'Steps to learn about cultural backgrounds:',
+      scale5: 'Comfort with gender/pronoun discussions:',
+      q6a: 'Reporting steps at my organisation:',
+      q6b: 'Reasons workers stay silent:',
+      q6c: 'How to overcome those barriers:',
+      q7a: 'Applying the core question to a recent interaction:',
+      q7b: 'Managing my emotional state:',
+      q7c: 'How I encourage independence and connection:',
+      sa1: 'Autonomy confidence:', sa2: 'Power dynamics confidence:',
+      sa3: 'Privacy/dignity confidence:', sa4: 'Boundaries confidence:',
+      sa5: 'Cultural sensitivity confidence:', sa6: 'Reporting confidence:',
+      q8a: 'My focus area for the next month:',
+      commit1: 'Principle I want to strengthen:',
+      commit2: 'Action I will take this week:',
+      commit3: 'The support worker I want to be:',
+      commit4: 'My personal core question:',
+    };
+
+    let output = 'SIL SUPPORT WORKER ETHICS WORKBOOK — MY RESPONSES\n';
+    output += '='.repeat(55) + '\n';
+    output += 'Exported: ' + new Date().toLocaleDateString('en-AU', {weekday:'long', year:'numeric', month:'long', day:'numeric'}) + '\n\n';
+
+    sections.forEach(sec => {
+      output += '\n' + sec.title.toUpperCase() + '\n' + '-'.repeat(sec.title.length) + '\n';
+      sec.fields.forEach(id => {
+        const el = document.getElementById(id);
+        const val = el ? el.value.trim() : '';
+        output += '\n' + (labels[id] || id) + '\n';
+        output += (val || '[Not answered]') + '\n';
+      });
+    });
+
+    const blob = new Blob([output], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'SIL_Ethics_Workbook_Responses.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Init
+  loadAllFields();
+  updateProgress();
+
+  // Init all scales
+  ['scale1','scale5','sa1','sa2','sa3','sa4','sa5','sa6'].forEach(id => updateScale(id, id + 'val'));
+</script>
+</body>
+</html>
